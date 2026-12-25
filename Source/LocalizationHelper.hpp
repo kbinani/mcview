@@ -10,11 +10,17 @@ public:
     if (lang == 0x0411) {
       return Japanese();
     }
+    else if (PRIMARYLANGID(lang) == LANG_FRENCH) { //you can use "0x040c" but it will only work for france french not canada belgium ect
+      return French();
+    }
     return nullptr;
 #elif JUCE_MAC
     NSString *language = [[NSLocale preferredLanguages] firstObject];
     if ([language isEqualToString:@"ja-JP"]) {
       return Japanese();
+    }
+    else if ([language isEqualToString:@"fr-FR"]) {
+      return French();
     }
     return nullptr;
 #else
@@ -77,6 +83,9 @@ private:
 
   static juce::LocalisedStrings *Japanese() {
     return LoadLocalisedStrings(BinaryData::japanese_lang, BinaryData::japanese_langSize);
+  }
+  static juce::LocalisedStrings *French() {
+    return LoadLocalisedStrings(BinaryData::french_lang, BinaryData::french_langSize);
   }
 
   LocalizationHelper() = delete;
