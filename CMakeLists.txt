@@ -157,6 +157,7 @@ juce_add_binary_data(mcview-binary-data
     Resource/icon_small.png
     Resource/icon_large.png
     Resource/japanese.lang
+    Resource/french.lang
     Resource/shader/tile.vert
     Resource/shader/color.frag
 )
