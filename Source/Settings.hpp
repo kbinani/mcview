@@ -210,6 +210,8 @@ public:
   static juce::File ConfigDirectory() {
 #if JUCE_WINDOWS
     return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).getChildFile(".mcview");
+#elif JUCE_LINUX // added so linux uses standard XDG config (~/.config/mcview) instead of macOS's Application Support thing
+    return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).getChildFile("mcview"); // also supports ~/.var/app/<app-id>/config/mcview in Flatpak
 #else
     return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).getChildFile("Application Support").getChildFile(".mcview");
 #endif

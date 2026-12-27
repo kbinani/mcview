@@ -684,7 +684,8 @@ PNGWriter::~PNGWriter() {
   png_structrp pngWriteStruct = (png_structrp)fWriteStruct;
   png_infop pngInfoStruct = (png_infop)fInfoStruct;
   png_write_end(pngWriteStruct, pngInfoStruct);
-  png_destroy_write_struct(&pngWriteStruct, &pngInfoStruct);
+  //png_destroy_write_struct(&pngWriteStruct, &pngInfoStruct); // for linux and also safe for other platforms!!!!!!!!
+  png_destroy_write_struct((png_structpp)&pngWriteStruct, (png_infopp)&pngInfoStruct);
 }
 
 void PNGWriter::writeRow(PixelARGB *row) {
