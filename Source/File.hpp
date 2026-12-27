@@ -99,7 +99,7 @@ static juce::File DefaultBedrockSaveDirectory() {
 }
 
 static juce::File TempDirectory() {
-#if JUCE_WINDOWS
+#if JUCE_WINDOWS || JUCE_LINUX //better
   return juce::File::getSpecialLocation(juce::File::SpecialLocationType::tempDirectory).getChildFile("mcview");
 #else
   return juce::File::getSpecialLocation(juce::File::SpecialLocationType::tempDirectory);
