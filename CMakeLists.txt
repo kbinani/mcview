@@ -104,8 +104,10 @@ list(APPEND mcview_files
   Source/GLAttributes.hpp
   Source/GLBuffer.hpp
   Source/GameDirectoryBrowserModel.hpp
-  Resource/Shader/tile.vert
-  Resource/Shader/color.frag
+  #Resource/Shader/tile.vert #damn sS
+  #Resource/Shader/color.frag
+  Resource/shader/tile.vert
+  Resource/shader/color.frag
   Source/PinEdit.hpp
   Source/Palette.hpp
   Source/Palette.cpp
