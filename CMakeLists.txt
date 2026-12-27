@@ -193,9 +193,10 @@ target_link_libraries(mcview
     je2be
     juce::juce_gui_extra
     juce::juce_opengl
+    $<$<PLATFORM_ID:Linux>:atomic> #for linux
   PUBLIC
     juce::juce_recommended_config_flags
-    juce::juce_recommended_lto_flags
+    juce::juce_recommended_lto_flags #bothers it apparently, may comment
 )
 
 target_include_directories(mcview
